@@ -1,13 +1,13 @@
 # Multilevel Trainer
 
-Node.js + Express + SQLite backend, oddiy HTML/JS frontend. Listening, Reading, Writing, Speaking va to'liq Mock testlar; Claude AI Writing/Speaking ni tekshiradi; Admin panel statistikasi bilan.
+Node.js + Express + SQLite backend, oddiy HTML/JS frontend. Listening, Reading, Writing, Speaking va to'liq Mock testlar; Gemini AI Writing/Speaking ni tekshiradi; Admin panel statistikasi bilan.
 
 ## Ishga tushirish
 1. Node.js 18+ o'rnating (nodejs.org).
 2. Papkada terminal oching:
    npm install
    copy .env.example .env      (Mac/Linux: cp .env.example .env)
-3. `.env` ichida `ANTHROPIC_API_KEY` (console.anthropic.com dan), `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` ni to'ldiring.
+3. `.env` ichida `GEMINI_API_KEY` (aistudio.google.com dan), `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` ni to'ldiring.
 4. `npm start` va brauzerda http://localhost:3000 oching.
 
 Admin: `.env` dagi ADMIN_EMAIL / ADMIN_PASSWORD bilan kiring — tepada "Admin panel" paydo bo'ladi.

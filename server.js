@@ -101,15 +101,20 @@ app.post('/api/submit', auth, (req, res) => {
 
 // ---------- AI (Writing / Speaking) ----------
 async function askAI(system, user) {
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error('.env faylida ANTHROPIC_API_KEY kiritilmagan');
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY kiritilmagan (.env yoki Render Environment)');
+  const model = process.env.AI_MODEL || 'gemini-2.5-flash';
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
-    headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: process.env.AI_MODEL || 'claude-sonnet-5-5', max_tokens: 2000, system, messages: [{ role: 'user', content: user }] })
+    headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: 'user', parts: [{ text: user }] }],
+      generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 4000 }
+    })
   });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error?.message || 'AI xatosi');
-  const text = j.content.map(c => c.text || '').join('');
+  const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
   const m = text.match(/\{[\s\S]*\}/);
   if (!m) throw new Error('AI javobini o\'qib bo\'lmadi');
   return JSON.parse(m[0]);
